@@ -176,11 +176,12 @@ function initSnowman() {
     if (!snowman) return;
     
     let isDragging = false;
-    let startY = 0;
-    let currentY = 0;
     let startX = 0;
-    let currentX = 0;
-    let fallThreshold = 100; // Высота, на которую нужно поднять для "падения"
+    let startY = 0;
+    let startLeft = 0;
+    let startTop = 0;
+    let fallThreshold = 100;
+    let hasMoved = false;
     
     // Получаем начальную позицию
     const getStartPos = (e) => {
@@ -193,9 +194,16 @@ function initSnowman() {
     const onStart = (e) => {
         e.preventDefault();
         isDragging = true;
+        hasMoved = false;
         const pos = getStartPos(e);
-        startY = pos.y;
         startX = pos.x;
+        startY = pos.y;
+        
+        // Получаем текущую позицию снеговика
+        const rect = snowman.getBoundingClientRect();
+        startLeft = rect.left;
+        startTop = rect.top;
+        
         snowman.classList.add('dragging');
     };
     
@@ -204,18 +212,35 @@ function initSnowman() {
         e.preventDefault();
         
         const pos = getStartPos(e);
-        currentX = pos.x;
-        currentY = pos.y;
         
-        const deltaX = currentX - startX;
-        const deltaY = startY - currentY; // Отрицательное, т.к. вверх = меньше Y
+        // Вычисляем смещение
+        let deltaX = pos.x - startX;
+        let deltaY = pos.y - startY;
         
-        // Ограничиваем перемещение
-        const maxDeltaX = 50;
-        const clampedDeltaX = Math.max(-maxDeltaX, Math.min(maxDeltaX, deltaX));
-        const clampedDeltaY = Math.max(0, Math.min(150, deltaY));
+        // Проверяем, двигается ли вообще
+        if (Math.abs(deltaX) > 3 || Math.abs(deltaY) > 3) {
+            hasMoved = true;
+        }
         
-        snowman.style.transform = `translate(${clampedDeltaX}px, ${-clampedDeltaY}px)`;
+        // Новая позиция
+        let newLeft = startLeft + deltaX;
+        let newTop = startTop + deltaY;
+        
+        // Ограничиваем границами экрана
+        const snowmanWidth = snowman.offsetWidth;
+        const snowmanHeight = snowman.offsetHeight;
+        const screenWidth = window.innerWidth;
+        const screenHeight = window.innerHeight;
+        
+        // Не даём выйти за границы
+        newLeft = Math.max(0, Math.min(screenWidth - snowmanWidth, newLeft));
+        newTop = Math.max(0, Math.min(screenHeight - snowmanHeight, newTop));
+        
+        // Применяем новую позицию
+        snowman.style.left = newLeft + 'px';
+        snowman.style.right = 'auto';
+        snowman.style.top = newTop + 'px';
+        snowman.style.bottom = 'auto';
     };
     
     const onEnd = (e) => {
@@ -223,7 +248,12 @@ function initSnowman() {
         isDragging = false;
         snowman.classList.remove('dragging');
         
-        const deltaY = startY - currentY;
+        // Если не двигали — ничего не делаем
+        if (!hasMoved) return;
+        
+        // Получаем текущую позицию относительно начальной
+        const currentRect = snowman.getBoundingClientRect();
+        const deltaY = startTop - currentRect.top;
         
         // Если подняли выше порога — снеговик "падает"
         if (deltaY > fallThreshold) {
@@ -232,22 +262,18 @@ function initSnowman() {
             // Через 1.5 секунды возвращаем на место
             setTimeout(() => {
                 snowman.classList.remove('falling');
-                snowman.style.transform = '';
+                snowman.style.left = '';
+                snowman.style.right = '10px';
+                snowman.style.top = '';
+                snowman.style.bottom = '100px';
                 snowman.classList.add('returning');
                 
                 setTimeout(() => {
                     snowman.classList.remove('returning');
                 }, 500);
             }, 1500);
-        } else {
-            // Возвращаем на место плавно
-            snowman.style.transform = '';
         }
-        
-        currentX = 0;
-        currentY = 0;
-        startX = 0;
-        startY = 0;
+        // Если не упал — остаётся на новой позиции
     };
     
     // Touch events
