@@ -169,3 +169,99 @@ function startCountdown() {
     update();
     setInterval(update, 1000);
 }
+
+// ===== Снеговик с перетаскиванием =====
+function initSnowman() {
+    const snowman = document.getElementById('snowman');
+    if (!snowman) return;
+    
+    let isDragging = false;
+    let startY = 0;
+    let currentY = 0;
+    let startX = 0;
+    let currentX = 0;
+    let fallThreshold = 100; // Высота, на которую нужно поднять для "падения"
+    
+    // Получаем начальную позицию
+    const getStartPos = (e) => {
+        if (e.touches) {
+            return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }
+        return { x: e.clientX, y: e.clientY };
+    };
+    
+    const onStart = (e) => {
+        e.preventDefault();
+        isDragging = true;
+        const pos = getStartPos(e);
+        startY = pos.y;
+        startX = pos.x;
+        snowman.classList.add('dragging');
+    };
+    
+    const onMove = (e) => {
+        if (!isDragging) return;
+        e.preventDefault();
+        
+        const pos = getStartPos(e);
+        currentX = pos.x;
+        currentY = pos.y;
+        
+        const deltaX = currentX - startX;
+        const deltaY = startY - currentY; // Отрицательное, т.к. вверх = меньше Y
+        
+        // Ограничиваем перемещение
+        const maxDeltaX = 50;
+        const clampedDeltaX = Math.max(-maxDeltaX, Math.min(maxDeltaX, deltaX));
+        const clampedDeltaY = Math.max(0, Math.min(150, deltaY));
+        
+        snowman.style.transform = `translate(${clampedDeltaX}px, ${-clampedDeltaY}px)`;
+    };
+    
+    const onEnd = (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        snowman.classList.remove('dragging');
+        
+        const deltaY = startY - currentY;
+        
+        // Если подняли выше порога — снеговик "падает"
+        if (deltaY > fallThreshold) {
+            snowman.classList.add('falling');
+            
+            // Через 1.5 секунды возвращаем на место
+            setTimeout(() => {
+                snowman.classList.remove('falling');
+                snowman.style.transform = '';
+                snowman.classList.add('returning');
+                
+                setTimeout(() => {
+                    snowman.classList.remove('returning');
+                }, 500);
+            }, 1500);
+        } else {
+            // Возвращаем на место плавно
+            snowman.style.transform = '';
+        }
+        
+        currentX = 0;
+        currentY = 0;
+        startX = 0;
+        startY = 0;
+    };
+    
+    // Touch events
+    snowman.addEventListener('touchstart', onStart, { passive: false });
+    snowman.addEventListener('touchmove', onMove, { passive: false });
+    snowman.addEventListener('touchend', onEnd);
+    
+    // Mouse events
+    snowman.addEventListener('mousedown', onStart);
+    document.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseup', onEnd);
+}
+
+// Инициализируем снеговика при загрузке
+document.addEventListener('DOMContentLoaded', () => {
+    initSnowman();
+});
