@@ -114,88 +114,10 @@ function goBack() {
     document.getElementById('nameInput').focus();
 }
 
-// Создаём конфетти
-function createConfetti() {
-    const container = document.getElementById('confetti');
-    container.innerHTML = '';
-    
-    const colors = ['#ff6b6b', '#f7c948', '#667eea', '#764ba2', '#ff9ff3', '#54a0ff', '#5f27cd', '#01a3a4'];
-    const shapes = ['■', '●', '▲', '★', '♦'];
-    
-    for (let i = 0; i < 60; i++) {
-        const confetti = document.createElement('div');
-        confetti.className = 'confetti-piece';
-        confetti.textContent = shapes[Math.floor(Math.random() * shapes.length)];
-        confetti.style.left = Math.random() * 100 + '%';
-        confetti.style.color = colors[Math.floor(Math.random() * colors.length)];
-        confetti.style.fontSize = (Math.random() * 15 + 8) + 'px';
-        confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
-        confetti.style.animationDelay = Math.random() * 2 + 's';
-        container.appendChild(confetti);
-    }
-    
-    // Удаляем конфетти через 5 секунд
-    setTimeout(() => {
-        container.innerHTML = '';
-    }, 5000);
-}
-
-// Сохраняем скриншот
-async function saveScreenshot() {
-    const captureArea = document.getElementById('captureArea');
-    const saveBtn = document.querySelector('.save-btn');
-    
-    saveBtn.textContent = '⏳ Сохраняю...';
-    saveBtn.disabled = true;
-    
-    // Включаем фон для скриншота
-    captureArea.classList.add('capture-ready');
-    
-    try {
-        const canvas = await html2canvas(captureArea, {
-            scale: 2,
-            backgroundColor: null,
-            useCORS: true,
-            logging: false,
-            allowTaint: true
-        });
-        
-        // Конвертируем в изображение
-        canvas.toBlob((blob) => {
-            // Создаём ссылку для скачивания
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'ny-greeting.png';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            
-            // Убираем фон обратно
-            captureArea.classList.remove('capture-ready');
-            
-            saveBtn.textContent = '✅ Сохранено!';
-            setTimeout(() => {
-                saveBtn.textContent = '📸 Сохранить открытку';
-                saveBtn.disabled = false;
-            }, 2000);
-        }, 'image/png');
-        
-    } catch (error) {
-        console.error('Ошибка сохранения:', error);
-        captureArea.classList.remove('capture-ready');
-        saveBtn.textContent = '❌ Ошибка';
-        setTimeout(() => {
-            saveBtn.textContent = '📸 Сохранить открытку';
-            saveBtn.disabled = false;
-        }, 2000);
-    }
-}
-
 // Enter для отправки
 document.addEventListener('DOMContentLoaded', () => {
     loadData();
+    startCountdown();
     
     document.getElementById('nameInput').addEventListener('keypress', (e) => {
         if (e.key === 'Enter') {
@@ -208,3 +130,38 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('nameInput').focus();
     }, 500);
 });
+
+// Обратный отсчёт до Нового Года
+function startCountdown() {
+    const now = new Date();
+    let newYear = new Date(now.getFullYear() + 1, 0, 1);
+    
+    // Если сейчас 31 декабря и время уже после полуночи 1 января
+    if (now.getMonth() === 0 && now.getDate() === 1) {
+        document.getElementById('countdown').innerHTML = '<div class="countdown-title" style="font-size:1.3em; color:#f7c948;">🎉 С Новым Годом! 🎉</div>';
+        return;
+    }
+    
+    function update() {
+        const now = new Date();
+        const diff = newYear - now;
+        
+        if (diff <= 0) {
+            document.getElementById('countdown').innerHTML = '<div class="countdown-title" style="font-size:1.3em; color:#f7c948;">🎉 С Новым Годом! 🎉</div>';
+            return;
+        }
+        
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+        
+        document.getElementById('days').textContent = String(days).padStart(2, '0');
+        document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+    
+    update();
+    setInterval(update, 1000);
+}

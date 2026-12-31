@@ -23,12 +23,62 @@
         <div class="snowflake">❆</div>
     </div>
 
+    <!-- Гирлянда -->
+    <div class="garland" aria-hidden="true">
+        <div class="wire"></div>
+        <div class="bulb bulb--red"></div>
+        <div class="bulb bulb--yellow"></div>
+        <div class="bulb bulb--green"></div>
+        <div class="bulb bulb--blue"></div>
+        <div class="bulb bulb--red"></div>
+        <div class="bulb bulb--yellow"></div>
+        <div class="bulb bulb--green"></div>
+        <div class="bulb bulb--blue"></div>
+        <div class="bulb bulb--red"></div>
+        <div class="bulb bulb--yellow"></div>
+        <div class="bulb bulb--green"></div>
+        <div class="bulb bulb--blue"></div>
+    </div>
+
+    <!-- Падающие звёзды -->
+    <div class="shooting-stars" aria-hidden="true">
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+    </div>
+
     <!-- Главное меню - ввод имени -->
     <div class="container" id="nameScreen">
         <div class="card">
             <div class="header">
                 <div class="tree">🎄</div>
                 <h1>С Новым Годом!</h1>
+            </div>
+            
+            <!-- Таймер -->
+            <div class="countdown" id="countdown">
+                <div class="countdown-title">До Нового Года осталось:</div>
+                <div class="countdown-timer">
+                    <div class="time-block">
+                        <span class="time-value" id="days">00</span>
+                        <span class="time-label">дней</span>
+                    </div>
+                    <div class="time-separator">:</div>
+                    <div class="time-block">
+                        <span class="time-value" id="hours">00</span>
+                        <span class="time-label">часов</span>
+                    </div>
+                    <div class="time-separator">:</div>
+                    <div class="time-block">
+                        <span class="time-value" id="minutes">00</span>
+                        <span class="time-label">минут</span>
+                    </div>
+                    <div class="time-separator">:</div>
+                    <div class="time-block">
+                        <span class="time-value" id="seconds">00</span>
+                        <span class="time-label">секунд</span>
+                    </div>
+                </div>
             </div>
             
             <div class="input-section">

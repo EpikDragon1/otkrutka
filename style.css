@@ -90,6 +90,183 @@ body::before {
     }
 }
 
+/* ===== Гирлянда ===== */
+.garland {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.wire {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);
+}
+
+.bulb {
+    position: absolute;
+    top: 15px;
+    width: 12px;
+    height: 18px;
+    border-radius: 50% 50% 50% 50%;
+    animation: glow 1.5s ease-in-out infinite alternate;
+}
+
+.bulb--red {
+    background: #ff4444;
+    box-shadow: 0 0 15px #ff4444, 0 0 30px #ff4444;
+    animation-delay: 0s;
+}
+
+.bulb--yellow {
+    background: #ffdd44;
+    box-shadow: 0 0 15px #ffdd44, 0 0 30px #ffdd44;
+    animation-delay: 0.375s;
+}
+
+.bulb--green {
+    background: #44ff44;
+    box-shadow: 0 0 15px #44ff44, 0 0 30px #44ff44;
+    animation-delay: 0.75s;
+}
+
+.bulb--blue {
+    background: #4488ff;
+    box-shadow: 0 0 15px #4488ff, 0 0 30px #4488ff;
+    animation-delay: 1.125s;
+}
+
+.garland .bulb:nth-child(3)  { left: 8%; }
+.garland .bulb:nth-child(4)  { left: 16%; }
+.garland .bulb:nth-child(5)  { left: 24%; }
+.garland .bulb:nth-child(6)  { left: 32%; }
+.garland .bulb:nth-child(7)  { left: 40%; }
+.garland .bulb:nth-child(8)  { left: 48%; }
+.garland .bulb:nth-child(9)  { left: 56%; }
+.garland .bulb:nth-child(10) { left: 64%; }
+.garland .bulb:nth-child(11) { left: 72%; }
+.garland .bulb:nth-child(12) { left: 80%; }
+.garland .bulb:nth-child(13) { left: 88%; }
+.garland .bulb:nth-child(14) { left: 96%; }
+
+@keyframes glow {
+    0% { opacity: 0.4; filter: brightness(0.6); }
+    100% { opacity: 1; filter: brightness(1.4); }
+}
+
+/* ===== Падающие звёзды ===== */
+.shooting-stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 6px 2px rgba(255,255,255,0.8);
+    animation: shooting 3s ease-in infinite;
+}
+
+.star:nth-child(1) {
+    top: 10%;
+    left: 70%;
+    animation-delay: 0s;
+    animation-duration: 3s;
+}
+
+.star:nth-child(2) {
+    top: 25%;
+    left: 40%;
+    animation-delay: 2s;
+    animation-duration: 4s;
+}
+
+.star:nth-child(3) {
+    top: 5%;
+    left: 20%;
+    animation-delay: 4s;
+    animation-duration: 3.5s;
+}
+
+@keyframes shooting {
+    0% {
+        transform: translate(0, 0) rotate(-45deg);
+        opacity: 1;
+    }
+    70% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-300px, 300px) rotate(-45deg);
+        opacity: 0;
+    }
+}
+
+/* ===== Таймер обратного отсчёта ===== */
+.countdown {
+    margin: 20px 0;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.countdown-title {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9em;
+    margin-bottom: 12px;
+}
+
+.countdown-timer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.time-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 50px;
+}
+
+.time-value {
+    color: #fff;
+    font-size: 1.8em;
+    font-weight: 700;
+    text-shadow: 0 0 15px rgba(255, 200, 0, 0.6);
+    line-height: 1;
+}
+
+.time-label {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.65em;
+    margin-top: 5px;
+}
+
+.time-separator {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1.5em;
+    font-weight: 700;
+    padding: 0 2px;
+}
+
 /* ===== Контейнер ===== */
 .container {
     position: relative;
@@ -337,6 +514,23 @@ h1 {
     
     #greetingName {
         font-size: 1.6em;
+    }
+    
+    .time-value {
+        font-size: 1.4em;
+    }
+    
+    .time-block {
+        min-width: 40px;
+    }
+    
+    .countdown {
+        padding: 15px;
+    }
+    
+    .garland .bulb {
+        width: 10px;
+        height: 15px;
     }
 }
 
