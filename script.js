@@ -104,9 +104,6 @@ function showGreeting(name, greeting) {
         p.style.animationDelay = `${index * 0.1}s`;
         content.appendChild(p);
     });
-    
-    // Запускаем конфетти
-    setTimeout(createConfetti, 300);
 }
 
 // Вернуться к вводу имени
