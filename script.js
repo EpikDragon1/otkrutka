@@ -151,12 +151,16 @@ async function saveScreenshot() {
     saveBtn.textContent = '⏳ Сохраняю...';
     saveBtn.disabled = true;
     
+    // Включаем фон для скриншота
+    captureArea.classList.add('capture-ready');
+    
     try {
         const canvas = await html2canvas(captureArea, {
             scale: 2,
             backgroundColor: null,
             useCORS: true,
-            logging: false
+            logging: false,
+            allowTaint: true
         });
         
         // Конвертируем в изображение
@@ -171,6 +175,9 @@ async function saveScreenshot() {
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
             
+            // Убираем фон обратно
+            captureArea.classList.remove('capture-ready');
+            
             saveBtn.textContent = '✅ Сохранено!';
             setTimeout(() => {
                 saveBtn.textContent = '📸 Сохранить открытку';
@@ -180,6 +187,7 @@ async function saveScreenshot() {
         
     } catch (error) {
         console.error('Ошибка сохранения:', error);
+        captureArea.classList.remove('capture-ready');
         saveBtn.textContent = '❌ Ошибка';
         setTimeout(() => {
             saveBtn.textContent = '📸 Сохранить открытку';

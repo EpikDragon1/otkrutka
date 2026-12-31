@@ -247,6 +247,12 @@ h1 {
     padding: 45px 35px;
 }
 
+.capture-ready {
+    background: linear-gradient(135deg, #0c1445 0%, #1a237e 30%, #0d47a1 60%, #01579b 100%) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
 .greeting-header {
     margin-bottom: 25px;
 }
