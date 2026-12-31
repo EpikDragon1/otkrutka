@@ -237,13 +237,17 @@ body::before {
     justify-content: center;
     align-items: center;
     gap: 5px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .time-block {
     display: flex;
     flex-direction: column;
     align-items: center;
-    min-width: 50px;
+    min-width: 40px;
+    flex-shrink: 0;
 }
 
 .time-value {
@@ -258,6 +262,18 @@ body::before {
     color: rgba(255, 255, 255, 0.6);
     font-size: 0.65em;
     margin-top: 5px;
+}
+
+/* Мобильные подписи под таймером */
+.countdown-labels-mobile {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    margin-top: 6px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.6em;
+    letter-spacing: 1px;
 }
 
 .time-separator {
@@ -492,15 +508,16 @@ h1 {
 /* ===== Адаптивность ===== */
 @media (max-width: 480px) {
     .card {
-        padding: 25px 18px;
+        padding: 20px 12px;
     }
     
     h1 {
-        font-size: 1.5em;
+        font-size: 1.4em;
     }
     
     .tree {
-        font-size: 3em;
+        font-size: 2.8em;
+        margin-bottom: 10px;
     }
     
     .tree-big {
@@ -508,29 +525,56 @@ h1 {
     }
     
     .greeting-content {
-        font-size: 1em;
-        padding: 18px;
-    }
-    
-    #greetingName {
-        font-size: 1.6em;
-    }
-    
-    .time-value {
-        font-size: 1.4em;
-    }
-    
-    .time-block {
-        min-width: 40px;
-    }
-    
-    .countdown {
+        font-size: 0.95em;
         padding: 15px;
     }
     
+    #greetingName {
+        font-size: 1.4em;
+    }
+    
+    /* Компактный таймер для мобильных */
+    .countdown {
+        padding: 10px 6px;
+        margin: 12px 0;
+        border-radius: 12px;
+    }
+    
+    .countdown-title {
+        font-size: 0.75em;
+        margin-bottom: 8px;
+    }
+    
+    .countdown-timer {
+        gap: 2px;
+    }
+    
+    .time-block {
+        min-width: 32px;
+    }
+    
+    .time-value {
+        font-size: 1.1em;
+    }
+    
+    /* Скрываем подписи внутри блоков на мобильных */
+    .time-label {
+        display: none;
+    }
+    
+    /* Показываем подписи под таймером */
+    .countdown-labels-mobile {
+        display: flex;
+    }
+    
+    .time-separator {
+        font-size: 1em;
+        padding: 0 1px;
+    }
+    
     .garland .bulb {
-        width: 10px;
-        height: 15px;
+        width: 8px;
+        height: 12px;
     }
 }
 
