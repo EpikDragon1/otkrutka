@@ -29,6 +29,7 @@ const nameMapping = {
     "артем": "Артем",
     "тема": "Артем",
     "арт": "Артем",
+    "Артём": "Артем",
 };
 
 async function loadData() {
