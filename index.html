@@ -2,9 +2,10 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>С Новым Годом! 🎄</title>
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
 <body>
     <!-- Снежинки -->
@@ -23,13 +24,15 @@
         <div class="snowflake">❆</div>
     </div>
 
+    <!-- Конфетти -->
+    <div class="confetti-container" id="confetti"></div>
+
     <!-- Главное меню - ввод имени -->
     <div class="container" id="nameScreen">
         <div class="card">
             <div class="header">
                 <div class="tree">🎄</div>
                 <h1>С Новым Годом!</h1>
-                <p class="subtitle">У тебя есть персональное поздравление ✨</p>
             </div>
             
             <div class="input-section">
@@ -38,15 +41,14 @@
                     <span>Получить поздравление</span>
                     <span class="arrow">→</span>
                 </button>
-                <p class="hint">Твоё имя должно быть в списке приглашённых</p>
                 <p class="error" id="errorMsg"></p>
             </div>
         </div>
     </div>
 
-    <!-- Экран поздравления -->
+    <!-- Экран поздравления (для скриншота) -->
     <div class="container hidden" id="greetingScreen">
-        <div class="card greeting-card">
+        <div class="card greeting-card" id="captureArea">
             <div class="greeting-header">
                 <div class="tree-big">🎄</div>
                 <h1 id="greetingName"></h1>
@@ -58,13 +60,13 @@
             
             <div class="greeting-footer">
                 <div class="decorations">
-                    <span>🎁</span>
-                    <span>⭐</span>
-                    <span>🎉</span>
-                    <span>⭐</span>
-                    <span>🎁</span>
+                    <span class="ornament">🎁</span>
+                    <span class="ornament">⭐</span>
+                    <span class="ornament">🎉</span>
+                    <span class="ornament">⭐</span>
+                    <span class="ornament">🎁</span>
                 </div>
-                <p class="wish-text">Пусть этот год принесёт тебе счастье, радость и исполнение всех желаний!</p>
+                <button onclick="saveScreenshot()" class="save-btn">📸 Сохранить открытку</button>
                 <button onclick="goBack()" class="back-btn">← Вернуться</button>
             </div>
         </div>

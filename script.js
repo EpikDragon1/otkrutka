@@ -104,6 +104,9 @@ function showGreeting(name, greeting) {
         p.style.animationDelay = `${index * 0.1}s`;
         content.appendChild(p);
     });
+    
+    // Запускаем конфетти
+    setTimeout(createConfetti, 300);
 }
 
 // Вернуться к вводу имени
@@ -112,6 +115,77 @@ function goBack() {
     document.getElementById('nameScreen').classList.remove('hidden');
     document.getElementById('nameInput').value = '';
     document.getElementById('nameInput').focus();
+}
+
+// Создаём конфетти
+function createConfetti() {
+    const container = document.getElementById('confetti');
+    container.innerHTML = '';
+    
+    const colors = ['#ff6b6b', '#f7c948', '#667eea', '#764ba2', '#ff9ff3', '#54a0ff', '#5f27cd', '#01a3a4'];
+    const shapes = ['■', '●', '▲', '★', '♦'];
+    
+    for (let i = 0; i < 60; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti-piece';
+        confetti.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.color = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.fontSize = (Math.random() * 15 + 8) + 'px';
+        confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        confetti.style.animationDelay = Math.random() * 2 + 's';
+        container.appendChild(confetti);
+    }
+    
+    // Удаляем конфетти через 5 секунд
+    setTimeout(() => {
+        container.innerHTML = '';
+    }, 5000);
+}
+
+// Сохраняем скриншот
+async function saveScreenshot() {
+    const captureArea = document.getElementById('captureArea');
+    const saveBtn = document.querySelector('.save-btn');
+    
+    saveBtn.textContent = '⏳ Сохраняю...';
+    saveBtn.disabled = true;
+    
+    try {
+        const canvas = await html2canvas(captureArea, {
+            scale: 2,
+            backgroundColor: null,
+            useCORS: true,
+            logging: false
+        });
+        
+        // Конвертируем в изображение
+        canvas.toBlob((blob) => {
+            // Создаём ссылку для скачивания
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'ny-greeting.png';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            saveBtn.textContent = '✅ Сохранено!';
+            setTimeout(() => {
+                saveBtn.textContent = '📸 Сохранить открытку';
+                saveBtn.disabled = false;
+            }, 2000);
+        }, 'image/png');
+        
+    } catch (error) {
+        console.error('Ошибка сохранения:', error);
+        saveBtn.textContent = '❌ Ошибка';
+        setTimeout(() => {
+            saveBtn.textContent = '📸 Сохранить открытку';
+            saveBtn.disabled = false;
+        }, 2000);
+    }
 }
 
 // Enter для отправки
