@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым Годом! 🎄</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Снежинки -->
+    <div class="snowflakes" aria-hidden="true">
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+    </div>
+
+    <!-- Главное меню - ввод имени -->
+    <div class="container" id="nameScreen">
+        <div class="card">
+            <div class="header">
+                <div class="tree">🎄</div>
+                <h1>С Новым Годом!</h1>
+                <p class="subtitle">У тебя есть персональное поздравление ✨</p>
+            </div>
+            
+            <div class="input-section">
+                <input type="text" id="nameInput" placeholder="Введи своё имя..." autocomplete="off">
+                <button id="submitBtn" onclick="checkName()">
+                    <span>Получить поздравление</span>
+                    <span class="arrow">→</span>
+                </button>
+                <p class="hint">Твоё имя должно быть в списке приглашённых</p>
+                <p class="error" id="errorMsg"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Экран поздравления -->
+    <div class="container hidden" id="greetingScreen">
+        <div class="card greeting-card">
+            <div class="greeting-header">
+                <div class="tree-big">🎄</div>
+                <h1 id="greetingName"></h1>
+            </div>
+            
+            <div class="greeting-content" id="greetingContent">
+                <!-- Поздравление загрузится сюда -->
+            </div>
+            
+            <div class="greeting-footer">
+                <div class="decorations">
+                    <span>🎁</span>
+                    <span>⭐</span>
+                    <span>🎉</span>
+                    <span>⭐</span>
+                    <span>🎁</span>
+                </div>
+                <p class="wish-text">Пусть этот год принесёт тебе счастье, радость и исполнение всех желаний!</p>
+                <button onclick="goBack()" class="back-btn">← Вернуться</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
